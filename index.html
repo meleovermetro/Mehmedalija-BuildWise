@@ -19,6 +19,25 @@
 </head>
 <body>
 
+  <div id="buildwise-loading" class="buildwise-loading" role="status" aria-label="BuildWise se učitava">
+    <div class="buildwise-loading-content">
+      <svg class="buildwise-logo" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="buildwise-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#71a2ff"/>
+            <stop offset="1" stop-color="#4f8cff"/>
+          </linearGradient>
+        </defs>
+        <circle class="logo-ring logo-ring-outer" cx="60" cy="60" r="49"/>
+        <circle class="logo-ring logo-ring-inner" cx="60" cy="60" r="35"/>
+        <path class="logo-mark" d="M37 34h29c12 0 19 6 19 15 0 6-3 10-9 13 8 2 12 7 12 15 0 11-8 18-23 18H37V34zm18 15v10h10c4 0 6-2 6-5s-2-5-6-5H55zm0 24v11h11c5 0 8-2 8-6s-3-5-8-5H55z"/>
+        <circle class="logo-pulse" cx="60" cy="60" r="56"/>
+      </svg>
+      <div class="buildwise-name">BUILDWISE</div>
+      <div class="buildwise-made">made by Mehmedalija</div>
+    </div>
+  </div>
+
   <div class="app">
 
     <!-- BOČNI MENI -->
@@ -433,6 +452,29 @@
     </div>
   </div>
 
+  <script>
+    (function prikaziLoadingEkran() {
+      const loading = document.getElementById("buildwise-loading");
+      if (!loading) return;
+
+      const startedAt = performance.now();
+      const minimumDuration = 5000;
+      let hidden = false;
+      const hide = () => {
+        if (hidden) return;
+        hidden = true;
+        loading.classList.add("is-leaving");
+        loading.addEventListener("transitionend", () => loading.remove(), { once: true });
+        setTimeout(() => loading.remove(), 900);
+      };
+
+      window.addEventListener("load", () => {
+        const remaining = minimumDuration - (performance.now() - startedAt);
+        setTimeout(hide, Math.max(0, remaining));
+      }, { once: true });
+      setTimeout(hide, minimumDuration);
+    })();
+  </script>
   <script src="js/data.js"></script>
   <script src="js/compact.js"></script>
   <script src="js/bottleneck.js"></script>
