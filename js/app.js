@@ -103,6 +103,57 @@ const vodiciSekcija = document.getElementById("vodici-sekcija");
 const builderSekcija = document.getElementById("builder-sekcija");
 const shopsSekcija = document.getElementById("shops-sekcija");
 const assistantSekcija = document.getElementById("assistant-sekcija");
+const sidebar = document.getElementById("sidebar");
+const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+const mobileSidebarOverlay = document.getElementById("mobile-sidebar-overlay");
+
+function postaviMobilniMeni(open) {
+  if (!sidebar || !mobileMenuToggle || !mobileSidebarOverlay) return;
+
+  sidebar.classList.toggle("is-open", open);
+  mobileSidebarOverlay.classList.toggle("is-visible", open);
+  mobileMenuToggle.setAttribute("aria-expanded", String(open));
+  mobileMenuToggle.setAttribute("aria-label", open ? "Zatvori navigaciju" : "Otvori navigaciju");
+  document.body.classList.toggle("mobile-menu-open", open);
+}
+
+function sinhronizujDugmeNavigacije() {
+  if (!mobileMenuToggle) return;
+
+  const isMobile = window.innerWidth <= 760;
+  const open = isMobile
+    ? sidebar?.classList.contains("is-open")
+    : !document.body.classList.contains("sidebar-collapsed");
+
+  mobileMenuToggle.setAttribute("aria-expanded", String(Boolean(open)));
+  mobileMenuToggle.setAttribute("aria-label", open ? "Zatvori navigaciju" : "Otvori navigaciju");
+}
+
+mobileMenuToggle?.addEventListener("click", () => {
+  if (window.innerWidth <= 760) {
+    postaviMobilniMeni(!sidebar.classList.contains("is-open"));
+  } else {
+    document.body.classList.toggle("sidebar-collapsed");
+    sinhronizujDugmeNavigacije();
+  }
+});
+
+mobileSidebarOverlay?.addEventListener("click", () => postaviMobilniMeni(false));
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") postaviMobilniMeni(false);
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760) {
+    postaviMobilniMeni(false);
+  } else {
+    document.body.classList.remove("sidebar-collapsed");
+  }
+  sinhronizujDugmeNavigacije();
+});
+
+sinhronizujDugmeNavigacije();
 
 const pages = {
   komponente: {
@@ -179,6 +230,8 @@ menuItems.forEach(item => {
     content.classList.remove("fade");
     void content.offsetWidth;
     content.classList.add("fade");
+
+    if (window.innerWidth <= 760) postaviMobilniMeni(false);
   });
 });
 
